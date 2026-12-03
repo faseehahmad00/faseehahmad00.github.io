@@ -3,6 +3,7 @@ import Link from 'next/link'
 import clsx from 'clsx'
 
 import { Button } from '@/components/Button'
+import { cvDownloadUrl } from '@/lib/cv'
 import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
 import {
@@ -340,8 +341,7 @@ function Resume() {
           <EyeIcon className="h-4 w-4 stroke-zinc-400 transition group-active:stroke-zinc-600 dark:group-hover:stroke-zinc-50 dark:group-active:stroke-zinc-50" />
         </Button>
         <Button
-          href="/faseeh-ahmad-cv.pdf"
-          download="Faseeh-Ahmad-CV.pdf"
+          href={cvDownloadUrl}
           variant="secondary"
           className="group w-full"
         >

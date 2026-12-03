@@ -2,6 +2,8 @@ import { type Metadata } from 'next'
 
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
+import { CvPreview } from '@/components/CvPreview'
+import { cvDownloadUrl } from '@/lib/cv'
 
 export const metadata: Metadata = {
   title: 'CV',
@@ -21,8 +23,7 @@ export default function CvPage() {
           </p>
         </div>
         <Button
-          href="/faseeh-ahmad-cv.pdf"
-          download="Faseeh-Ahmad-CV.pdf"
+          href={cvDownloadUrl}
           variant="secondary"
           className="w-full shrink-0 sm:w-auto"
         >
@@ -30,11 +31,7 @@ export default function CvPage() {
         </Button>
       </header>
       <div className="mt-10 overflow-hidden rounded-2xl border border-zinc-100 bg-white dark:border-zinc-700/40">
-        <iframe
-          src="/faseeh-ahmad-cv.pdf"
-          title="Preview of Faseeh Ahmad’s CV"
-          className="h-[80vh] min-h-[36rem] w-full"
-        />
+        <CvPreview />
       </div>
     </Container>
   )
